@@ -50,6 +50,7 @@
     <!-- Configuration here is used to configure plugins that can be run as part of a maven build -->
     <build>
         <plugins>
+
             <!-- Plugin that runs JUnit tests -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

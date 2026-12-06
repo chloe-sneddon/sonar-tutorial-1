@@ -43,4 +43,26 @@ class CustomFileReaderTest {
         sut.setNewSentence(betterSentence);
         assertEquals(betterSentence, sut.getNewSentence());
     }
+
+  @Test
+  void testToStringIncludesSentenceAndCount() throws FileNotFoundException {
+    sut.howManyWordsInFile(); // count becomes 4
+    sut.setNewSentence("Hi");
+    assertEquals("Hi 4", sut.toString());
+  }
+
+  @Test
+  void testEquals() {
+    CustomFileReader same = new CustomFileReader("readMe1.txt");
+    CustomFileReader different = new CustomFileReader("readMe2.txt");
+    assertEquals(sut, same);
+    assertNotEquals(sut, different);
+    assertNotEquals("not a reader", sut);
+  }
+
+  @Test
+  void testMissingFileThrows() {
+    CustomFileReader missing = new CustomFileReader("does-not-exist.txt");
+    assertThrows(FileNotFoundException.class, missing::howManyWordsInFile);
+  }
 }

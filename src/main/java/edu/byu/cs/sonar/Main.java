@@ -38,7 +38,7 @@ class Main {
 
           System.out.println(reader1.getNewSentence());
         } catch (FileNotFoundException e) {
-            System.err.println("Did not find dictonary file. " + e.getMessage());
+            System.err.println("Did not find dictionary file. " + e.getMessage());
         }
     }
 }
