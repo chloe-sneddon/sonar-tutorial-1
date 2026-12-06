@@ -14,4 +14,5 @@ class MainTest {
         assertDoesNotThrow(() -> Main.main(args));
 
     }
+
 }
